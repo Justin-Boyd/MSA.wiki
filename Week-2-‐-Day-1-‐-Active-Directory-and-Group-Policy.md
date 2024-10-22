@@ -1,11 +1,114 @@
 # Active Directory (AD) Fundamentals
 
+Active Directory (AD) serves as the backbone of every domain and organization, centralizing tasks and enhancing security. AD enables administrators to manage the following key entities:
+* Users
+* Computers
+* Groups
+* Objects
 
+AD permissions also control access to network resources via objects.
 
+## Background & History
 
+Initially, the network was a simple linear bus format (a workgroup). Before this, computers were entirely disconnected, requiring manual information sharing. In the late 1990s, Microsoft introduced AD, a hierarchical directory service ideal for large organizations. It centralized authentication and authorization for the domain.
+* Local
+* Workgroup
+* Domain
+* Active Directory
 
+## Windows Authentication Concepts
 
+In Windows Authentication:
+* Identification: Defines who you are.
+* Authentication: Proves your identity.
+* Authorization: Determines your resource access.
 
+These concepts govern Active Directory's access control, crucial for the principle of least privilege. Accounts have various access tiers (admin, user, guest, etc.).
+
+## AD Breakdown
+
+Active Directory manages network devices, centralizing:
+* Users and their permissions.
+* When and where users are allowed within the network.
+* Usernames and passwords used on the network.
+
+## Network Administration
+
+AD allows network administrators to create and manage objects, users, and domains within a network. An administrator can create a group of users and give them specific access and privileges to certain directories on the server. As the network grows, AD allows multiple users to be organized into logical groups and subgroups while providing access control at each level.
+
+## Active Directory Structure
+
+Trees in a Forest
+
+Active Directory organizes objects like users, groups, and computers into a hierarchical structure called a tree.
+* A tree consists of domains that automatically trust each other, enabling seamless sharing of files, folders, and applications.
+* A forest consists of multiple domains, potentially arranged in different trees, that share a common schema and configuration, with automatic trust relationships.
+
+![Active Directory Structure](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week2/Ctive%20Directory%20Structure.png)
+
+## Domain Controllers
+
+Domain Controllers (DC) in Active Directory (AD):
+* Manage user authentication and access control.
+* Store user data and verify logins.
+* Ensure network security.
+
+A domain controller is a key server in Active Directory (AD) that manages user authentication and access control within a Windows network. It stores user information, verifies logins, and ensures security across the network.
+
+## Active Directory Domain Services
+
+Active Directory Domain Services, or AD OS, is implemented on servers when they are promoted to domain controllers (DC). AD OS controls access to resources contained within domains or from trusted domains. The Active Directory Users and Computers (ADUC) is a tool available on domain controllers (DC) for managing elements within the domain. ADUC is a Microsoft Management Console (MMC) snap-in that allows for centralized management of AD objects such as users, computers, groups, organizational units (OUs), and their attributes.
+
+## Active Directory Object Containers
+
+Object containers are like folders that group and organize items such as users and computers. They streamline network administration by organizing and applying uniform policies to specific groups of items. Object Containers:
+* Organize users, groups, and computers.
+* Apply uniform policies.
+
+![Active Directory Object Containers](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week2/Active%20Directory%20Object%20Containers.png)
+
+## AD Users & Computers (ADUC)
+
+* ADUC = Active Directory Users & Computers
+* OU = Organizational Unit
+* ADUC is a tool for managing AD objects: Users, computers, groups, OUs, and attributes.
+* OUs organize and apply policies to these objects.
+* ADUC can be integrated with third-party interfaces.
+
+## Sites & Services
+
+* Sites represent physical network structures or topologies.
+* Sites store network topology information, such as sites, subnets, and site link objects.
+* Sites enable efficient replication of topologies.
+* Sites are how a client finds a DC located closest to them.
+
+## Domains & Trusts
+
+* Trusts enable and control resource access between domains.
+* User/group access configuration is necessary even after trust setup.
+* In a single forest with multiple domains, trusts enable resource sharing.
+* Trusts can also restrict access to certain domains and their resources.
+
+## Trust Types
+
+* Transitive Trust - When one domain trusts another, it extends automatically to shared domains, like parent-child domain trust. Example: If Domain A trusts Domain B, and Domain B trusts Domain C, then Domain A will trust Domain C and vice versa (because they both trust Domain B).
+* Non-Transitive Trust - This trust type must be manually set up. The two domains will not share anything until the trust is set up. Example: A domain in one forest trusts a domain in a different forest.
+* One-Way Trust - This trust only runs one way between domains. Example: Domain A trusts Domain B, but Domain B does not trust Domain A.
+* Two-Way Trust - Both domains trust each other equally. Users from either domain can access resources from the other domain. Example: Domain A trusts Domain B, and Domain B trusts Domain A.
+
+## Active Directory Trusts
+
+* Transitive - If A trusts B, and B trusts C, then A trusts C.
+* Two-Way - Complete trust between two forests.
+* One-Way - Unidirectional authentication path.
+
+## Certificate Services in AD
+
+* On the internet, X.509 certificates allow secure internet communication and authentication (SSL/TLS, SFTP, SSH).
+* In a domain, they add extra security to resources. They require configuration and lifecycle management.
+* You can install Microsoft AD certificate services or hire external companies like Comodo or Verisign for X.509 certificates.
+
+![Certificate Services in AD](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week2/Certificate%20Services%20in%20AD.png)
 
 ## Consider the Real World Scenario
 

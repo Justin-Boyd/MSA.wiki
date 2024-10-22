@@ -144,14 +144,60 @@ D. Two-Way Trust
 
 # Active Directory (AD) Objects
 
+## Active Directory User
 
+When creating a user:
+* Some fields are mandatory.
+* Some fields are optional.
+* Additional options can be set after the wizard is completed.
 
+## New Object: User
 
+Various formats can be used for user login.
 
+![New Object: User](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week2/New%20Object%20User.png)
 
+## Administering User Objects
 
+Administration of the user object includes:
+* Setting and resetting passwords.
+* Changing names.
+* Adding departments.
+* Organizations.
+* Phone numbers.
+* Adding or removing users from a group.
 
+## Profiles
 
+* Profiles allow users to maintain their desktop and home folder configurations.
+* Local profiles are tied to a specific device or computer.
+* Roaming profiles can be applied to any device on a domain.
+
+## Active Directory Groups
+
+* Contain users and possibly other groups.
+* Simplify assignment of access to resources.
+* AD has different types of groups, which are covered next.
+
+## Group Objects
+
+* Domain Local - Within the domain only. - Users, global, and universal groups from any domain.
+* Global - Any domain within the forest. - Users and global groups from the same domain.
+* Universal - Any domain within the forest or trusting forests. - Users, global, and universal groups from any domain.
+
+## Built-In Groups
+
+When AD OS is installed initially, there are several built-in groups that are also installed. They can be used if needed, or new ones can be created.
+
+![Built-In Groups](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week2/Built-In%20Groups.png)
+
+## Computer Objects
+
+* Can represent Windows client or server systems.
+* Are added automatically when a client computer joins a domain.
+* Can also be added manually.
+
+![Computer Objects](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week2/Computer%20Objects.png)
 
 ## Consider the Real World Scenario
 
@@ -179,13 +225,53 @@ When creating a user object, inputting the user's last name is not mandatory.
 
 # Group Policy Introduction
 
+Group Policy is an efficient and effective security tool used in Active Directory. With a hierarchical infrastructure, it allows for the implementation of security configurations for the domain's users and computers. Typically, Group Policies are used to set up:
+* Desktop management
+* Security settings
+* Remote application deployment
+* Network configuration
+* Services
 
+## Policies vs Preferences
 
+Policies
+* Enforce registry keys and values.
+* Users lack the ability to change specific settings.
+* Can only be changed by authorized administrators.
 
+Preferences
+* Set defaults for applications and the user environment.
+* Allow users to edit, remove, or change settings.
+* Authorized administrators may change default; users can change specifics.
 
+## GPO Administration
 
+GPOs have predefined policies that are configured using client-side extensions (CSEs). These CSEs play a crucial role in administering GPOs by applying them to users or their devices. After creating a GPO, the server synchronizes it across the domain, ensuring that all users and devices within the domain receive and enforce the associated group policies.
 
+## GPO Syncing Time
 
+The default time for automatically syncing the GPOs is 90 minutes, but this time can be changed by the administrator or manually refreshed using the gpupdate /force command inside of a prompt.
+
+![GPO Syncing Time](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week2/GPO%20Syncing%20Time.png)
+
+## Components of a Group Policy
+
+There are many components used in Group Policy. Some main components include:
+* Group Policy Management Console (GPMC) - An admin tool for creating, viewing, and managing Group Policy Objects (GPOs) within the domain.
+* Domain Controller - An Active Directory (AD) server that has been promoted to domain controller (DC) and that serves as the source of GPOs for client computers. Group Policy is configured in AD OS on the domain controller.
+* Group Policy Client - The client computer where GPOs are applied.
+* Group Policy Datastore - An AD datastore that stores created GPOs and serves as a file system repository for user and computer extension policy settings along with administrative template policy settings.
+* Administrative Templates - Templates used to configure registry settings, security settings, script files (e.g., login/logoff scripts, startup/shutdown scripts), and software installation details within GPOs.
+
+## User or Computer?
+
+Policies can be created for either users or computers. A computer configuration GPO can be initiated when the computer starts or when it is shutdown. These policies are applied to the local computer and do not change when a different user logs in. An example of a startup or shutdown computer configuration policy could be a script that was created to clear the browser history when the computer is shut down.
+
+![User or Computer?](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week2/User%20or%20Computer.png)
+
+## User Configuration Policies
+
+User Configuration Policies are linked to Organizational Units (OUs) and apply to users within those OUs upon logging into any computer in the domain. These policies can vary based on the user's group memberships within the OU. For example, a user configuration policy might automatically map a network drive accessible to the user upon login.
 
 ## Consider the Real World Scenario
 

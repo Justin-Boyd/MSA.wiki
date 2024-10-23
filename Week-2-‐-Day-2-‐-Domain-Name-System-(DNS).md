@@ -4,7 +4,7 @@
 
 
 
-![I Must Query You for an Answer](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week2/Group%20Policy%20Processing%20Order.png)
+![I Must Query You for an Answer](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week2/I%20Must%20Query%20You%20for%20an%20Answer.png)
 
 ## What is DNS?
 

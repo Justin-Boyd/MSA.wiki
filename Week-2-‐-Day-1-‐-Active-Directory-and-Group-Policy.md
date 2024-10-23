@@ -305,13 +305,53 @@ D. Computer
 
 # Group Policy Management
 
+## GPOs and Domain Security
 
+GPOs offer robust security configurations that safeguard user and computer settings against both internal and external domain threats. Administrators can apply GPOs to specific OUs or the entire domain, with the default domain policy linked at the domain level.
 
+## Why Use GPOs?
 
+* GPOs boost security by customizing password policies for complexity, history, and change interva.ls. They also enable the collection of detailed event logs for auditing and tracking login activities.
+* GPOs automate software installations, including OS patches, saving admin time and ensuring systematic updates.
+* Like many Windows components, GPOs follow a hierarchical tree structure.
 
+![Why Use GPOs?](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week2/Why%20Use%20GPOs.png)
 
+## Local vs Domain GPOs
 
+There are two types of Group Policies:
+* Local Group Policy (Non-Domain; Local)
+* Group Policy (Domain-Based; AD)
 
+Every Windows computer has a local group policy that is just for that computer and the users that log onto that computer. While the settings might look exactly like the domain Group Policy settings, they are a fraction of what is contained in the domain GPMC.
+
+## Local Policy vs Domain Policy
+
+The key distinction lies in management. Local Group Policy is locally controlled and can only be changed on a specific computer, while Domain Group Policy is centrally managed via AD GPMC, offering broader control across the domain.
+
+![Local Policy vs Domain Policy](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week2/Local%20Policy%20vs%20Domain%20Policy.png)
+
+A DC has one or more centralized group policies that affect all computers and users within the AD domain. Using these centralized GPOs, an administrator can link one or more GPOs to any specific user, computer, or OU.
+
+![Local Policy vs Domain Policy 2](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week2/Local%20Policy%20vs%20Domain%20Policy%202.png)
+
+## Group Policy Processing Order
+
+In Group Policy, the processing order is critical. Misconfigurations can lead to policies being overwritten by subsequent GPOs. This order is dictated by link priority. GPOs processed last, with the lowest link number, hold the highest precedence, overriding earlier GPO policies. Computer configuration policies always take precedence over user configuration policies.
+
+![Group Policy Processing Order](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week2/Group%20Policy%20Processing%20Order.png)
+
+## Visual of the GPO Processing Order
+
+Look at the GPO processing order. In an OU, administrators can block inheritance to stop higher-level OU policies from affecting it, useful in the parent-child Group Policy hierarchy. If inheritance isn't blocked, parent OU policies apply to child OUs. Yet, a parent-level GPO can be enforced, overriding a child OU's "block inheritance."
+
+![Visual of the GPO Processing Order](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week2/Visual%20of%20the%20GPO%20Processing%20Order.png)
+
+## Bounded by Configuration Rules
+
+When a GPO is linked to an OU, all objects, users, or computers within that OU adhere to its configured rules. If a GPO is no longer needed for that OU, it can be unlinked. Note that unlinking a GPO doesn't delete it; deletion should be performed in the Group Policy Objects folder.
+
+![Bounded by Configuration Rules](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week2/Bounded%20by%20Configuration%20Rules.png)
 
 ## Consider the Real World Scenario
 
@@ -344,14 +384,41 @@ D. Domain, Local, Site, OU
 
 # Group Policy Management Editor
 
+Group Policy Management Editor is an important administrative tool used to ensure that a Group Policy is set up correctly. Documenting how the GPOs will be used and what settings are required across the domain are important steps that should be taken before editing them. Local policies can be configured, enabled, and disabled within the GPO editor. Administrators can utilize Group Policy Editor for tasks like:
+* Setting desktop wallpaper themes.
+* Controlling user-installed applications.
+* Disabling removable devices (e.g., USB drives, CDs).
+* Restricting access to the regedit tool.
 
+## Editing a GPO
 
+There are many other settings that can be modified using the Group Policy Management Editor.
 
+![Editing a GPO](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week2/Editing%20a%20GPO.png)
 
+## User and Computer Configuration
 
+These levels are organized in a hierarchical tree structure. Administrators navigate the tree to access and modify specific settings. There are two levels of configuration:
+* Computer configuration
+* User configuration
 
+![User and Computer Configuration](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week2/User%20and%20Computer%20Configuration.png)
 
+## Configuration Example
 
+To prevent remote user logins, follow this path: Computer Configuration > Policies > Windows Settings > Security Settings > Local Policies > User Rights                Assignment >  Allow log on through Remote Desktop Services
+
+![Configuration Example](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week2/Configuration%20Example.png)
+
+## GPO Management Editor Options
+
+The GPO Management Editor offers key functions:
+* Software Installation: Deploy software for users and computers during login or startup.
+* Scheduled Script Execution: Set scripts to run at specific times like startup, shutdown, logon, or logoff.
+* Password Policy Enforcement: Define password complexity, change frequency, and lockout policy.
+* Application Control: Regulate user access and modification of applications.
+
+![GPO Management Editor Options](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week2/GPO%20Management%20Editor%20Options.png)
 
 ## Consider the Real World Scenario
 

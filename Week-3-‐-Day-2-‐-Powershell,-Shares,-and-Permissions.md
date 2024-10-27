@@ -281,115 +281,183 @@ D. //
 
 ## File Systems in Windows
 
-
+NTFS (New Technology File System) and FAT (File Allocation Table) are two file systems used in Windows OSs. While both serve the purpose of organizing and managing files on a disk, they differ significantly in terms of features, capabilities, and compatibility.
 
 ## FAT vs NTFS
 
+FAT
+* Basic file system.
+* Maximum file size: 4 GB.
+* Does not support encryption.
+* Only offers network security.
+* Does not support fault tolerance.
 
+NTFS
+* Provides auditing and journaling.
+* Maximum file size: 16 GB.
+* Supports encryption.
+* Supports local and network security.
+* Supports fault tolerance.
 
 ## New Technology File System Permissions
 
-
+NTFS permissions are access controls provided by the Windows OS for files and folders stored on NTFS-formatted drives. NTFS permissions allow administrators to define and manage access rights to files and folders at a granular level, specifying which users or groups can perform certain actions on the resources. These permissions provide a powerful mechanism for controlling security and ensuring data confidentiality, integrity, and availability.
 
 ## NTFS Permission Levels
 
-
+NTFS permissions include several levels that define the type of access a user or group has to a file or folder:
+* Full Control: Provides complete control over the file or folder, including the ability to modify permissions, delete, and take ownership.
+* Modify: Allows users to read, write, modify, and delete files and subfolders within a folder. Users cannot change permissions or take ownership.
+* Read and Execute: Permits users to view and run executable files and read the content of files and folders.
+* Read: Grants users the ability to read the content of files and folders, but not modify or delete them.
+* Write: Allows users to create, modify, and delete files within a folder, but they cannot view or modify the folder's content.
 
 ## NTFS Special Permissions
 
-
+In addition to the basic permission levels, NTFS also offers special permissions that provide fine-grained control over specific actions. Special permissions include:
+* List Folder Contents: Allows users to view the contents of a folder.
+* Read Attributes: Permits users to view the attributes (e.g., read-only, hidden) of a file or folder.
+* Create Files/Write Data: Enables users to create new files and write data into existing files.
+* Delete Subfolders and Files: Allows users to delete subfolders and files within a folder.
+* Take Ownership: Provides the ability to take ownership of a file or folder, allowing the user to change its permissions.
+* Traverse Folder/Execute File: Enables users to navigate through folders to access subfolders and run executable files.
+* Full Control (special permission): Combines all permission levels, granting complete control over the file or folder.
 
 ## Inheritance, Explicit, and Deny Permissions
 
-
+* Inheritance Permission  - NTFS permissions can be inherited from parent folders. When a folder inherits permissions, it receives the same access rights as its parent by default. This allows for efficient management of permissions across multiple files and folders.
+* Explicit Permission - Explicit permissions are those that are directly assigned to a file or folder, overriding any inherited perm1ss1ons. Explicit permissions provide more specific control over access rights.
+* Deny Permissions - Deny permissions explicitly deny access to a file or folder, even if other permissions would otherwise allow it. Deny permissions take precedence over all other permissions.
 
 ## NTFS Access Control Lists (ACLs)
 
-
+NTFS permissions are stored in Access Control Lists (AC Ls) containing user and group entries and permission settings. Each file or folder has its own ACL that lists the permissions for that resource. To prevent unauthorized access and maintain security, NTFS permissions must be planned and managed carefully. To keep file systems secure, permissions should be reviewed and audited often.
 
 ## Permission Assignment Process
 
-
+1. Go to the file or folder to which you want to assign NTFS permissions.
+2. Open the properties tab by right-clicking the file or folder and selecting "Properties" from the context menu.
+3. In the Properties dialog box, navigate to the "Security" tab.
+4. Review the existing permissions listed in the "Group or user names" section.
+5. To add or modify permissions, click on the "Edif' or "Advanced'' button (depending on your Windows version).
+6. Click on the "Add'' button to select the users or groups to whom you want to assign permissions.
 
 ![Permission Assignment Process](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week3/Permission%20Assignment%20Process.png)
 
-
+7. For each selected user or group, choose the permission level from the available options.
+8. Click "Apply'' to save changes.
+9. Review the updated permissions in the Security tab to ensure they reflect the desired access rights.
+10. (Optional) If the file or folder inherits permissions from its parent folder, you may need to adjust the inheritance settings or remove specific inherited permissions as required.
 
 ![Permission Assignment Process](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week3/Permission%20Assignment%20Process%202.png)
 
 ## Assigning Permissions
 
-
+Using these steps, NTFS permissions can be assigned to files and folders, controlling who can access, modify, or execute them. It's important to carefully consider the assigned permissions to maintain security and protect sensitive data. Remember that deny permissions override grant permissions.
 
 ## Permission Hierarchy
 
-
+Users are always granted the most restrictive permissions when the two methods (NTFS and advanced sharing) are used together. Review the illustration to explore how users are granted the most restrictive permissions using the two methods.
 
 ![Permission Hierarchy](https://github.com/Justin-Boyd/MSA/blob/main/Images/Weeks/Week3/Permission%20Hierarchy.png)
 
 ## Consider the Real World Scenario
 
-
+* Which level of permissions would you grant regular users at HIM Corp?
+* Which group at HIM Corp would have the highest level of permissions?
 
 ## Knowledge Check
 
-a
+An administrator can change permissions to which of the following:
+
+A. Modify
+
+B. Execute
+
+C. Read
+
+D. Full Control
+
+E. All of the above
 
 <details><summary>Answer</summary>
   <pre>
-  l
+  E
   </pre>
 </details>
 
 ## Summary
 
-
+* NTFS permissions are used to control access to files and folders within Windows.
+* There are several different levels of permissions, including read, write, execute, modify, and full control.
+* Permissions can be adjusted based on different users or groups.
 
 # Distributed File System (DFS)
 
-
+DFS stands for distributed file system. It is a feature that allows users to organize and manage multiple shared folders across a network as a single logical namespace. DFS helps to simplify file and folder access and provides fault tolerance and load balancing. DFS consists of two main roles:
+* DFS Namespace
+* DFS Replication
 
 ## DFS Namespace
 
-
+DFS Namespace allows users to create a logical hierarchy of folders and links to manage multiple shared folders as a unified namespace. It provides a unified view of multiple file shares located on different servers as a single directory tree. With DFS Namespace, users can abstract the physical location of files and folders, making file system navigation easier. It allows users to organize file shares by business needs or geography, regardless of the server hosting them.
 
 ## DFS Namespace Key Components
 
-
+* Root - The root folder serves as the entry point for accessing the shared folders. It can be named according to user preference and typically represents a logical grouping of shared resources.
+* Folders - Users can create multiple folders that rep resent shared folders or other logical divisions. These folders can be named based on the purpose, location, or any other relevant criteria.
+* Links - Objects that point to the actual shared folders hosted on different servers, providing the bridge between the logical DFS Namespace and the physical shared folders. Each link is associated with a specific target path that represents the location of the shared folder.
 
 ## DFS Namespace Key Concepts
 
-
+* Replication - Replication in DFS Namespace ensures availability and redundancy by making folders and their contents accessible on multiple servers. This enhances fault tolerance and data protection. Replication settings can be configured for individual folders.
+* Referrals - When a user accesses a DFS Namespace path, the DFS service provides referrals that giuide the user to the appropriate server hosting the shared folder. Referrals are based on criteria such as availability, proximity, and target selection settings.
+* Standalone and Domain-Based Namespaces - DFS Namespace can be deployed in standalone or domain-based mode. Standalone mode is suited for small-scale deployments, while domain-based mode uses Active Directory to improve features, scalability, and management capabilities.
 
 ## DFS Replication
 
-
+DFS Replication is a data synchronization technology that allows users to replicate files between multiple servers hosting DFS folders. It ensures that files are kept up-to-date across the replication group, providing redundancy, fault tolerance, and improved data availability.
 
 ## DFS Replication Key Components
 
-
+* Replication Group - A logical collection of servers that participate in the replication process. It consists of one or more replicated folders and the associated member servers.
+* Replicated Folders - The folders that you choose to replicate across the member servers. These folders can be located within a DFS Namespace or on local server paths.
+* Member Servers - The servers that host the replicated folders and participate in the replication process. Each member server maintains a synchronized copy of the replicated folders.
+* Replication Topology - Defines the flow of replication traffic within a replication group. It determines how files are replicated between member servers. Topology options include full mesh, hub and spoke, and custom topologies.
 
 ## DFS Replication Key Concepts
 
-
+* Replication Schedule - Users can configure a replication schedule to specify when and how often replication occurs. It can be set to run continuously or at specific intervals.
+* Conflict and Collision Handling - In case conflict or collisions occur when multiple servers modify the same file simultaneously, DFS Replication provides conflict resolution mechanisms to determine which version of the file should be preserved.
+* Bandwidth Throttling - DFS Replication allows users to control the amount of network bandwidth used for replication. Users can configure throttling settings to ensure replication activities do not consume excessive network resources.
+* Diagnostic and Monitoring Tools - Microsoft Windows provides various diagnostic and monitoring tools, such as DFS Management console, DFS Replication health reports, and event logs, to monitor the health and performance of DFS Replication.
 
 ## Benefits of DFS
 
-
+* Unified Access: Simplify file access with a single logical namespace, enabling users to seamlessly retrieve files and folders from various servers.
+* Enhanced Performance: Distribute workloads across multiple servers, preventing bottlenecks and improving overall system performance.
+* Data Redundancy: Maintain synchronized file copies across servers using DFS Replication, ensuring data availability and protection against server failures.
+* Scalability: Easily accommodate network changes by adding or removing servers and folders without disrupting user access.
+* Efficient Resource Utilization: Optimize resource allocation through load balancing, resulting in efficient server usage and improved responsiveness.
+* Centralized Management: Manage shared folders centrally using DFS Namespace, simplifying maintenance and enhancing file structure organization.
 
 ## Consider the Real World Scenario
 
-
+* What are some of the key concepts associated with the use of DFS at HIM Corp?
+* In what ways do you feel DFS Replication will benefit HIM Corp's efficiency?
 
 ## Knowledge Check
 
-a
+DFS helps simplify management and access of shared folders in Windows.
 
 <details><summary>Answer</summary>
   <pre>
-  l
+  True
   </pre>
 </details>
 
 ## Summary
 
+* DFS allows companies to organize and manage multiple shared folders across a network.
+* DFS Namespace offers a user-friendly unified view of multiple file shares that might be located on different servers and presents them as a single directory tree.
+* DFS Replication ensures that files in DFS Namespace folders are kept current across all servers.
